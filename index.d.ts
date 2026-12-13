@@ -64,6 +64,7 @@ declare class ThreadStream extends EventEmitter {
    *
    * The callback is invoked once data has been consumed by the worker and the
    * worker destination has acknowledged the flush.
+   * A callback keeps the worker referenced until it runs, even after unref().
    */
   flush(cb?: (err?: Error) => void): void
   /**
@@ -93,7 +94,7 @@ declare class ThreadStream extends EventEmitter {
    * @param transferList an optional list of transferable objects to be transferred to the Worker context.
    * @returns {boolean} true if the event had listeners, false otherwise.
    */
-  emit(eventName: 'message', message: any, transferList?: workerThreads.TransferListItem[]): boolean
+  emit(eventName: 'message', message: any, transferList?: workerThreads.Transferable[]): boolean
 }
 
 export = ThreadStream;
