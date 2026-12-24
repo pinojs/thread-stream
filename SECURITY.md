@@ -34,6 +34,14 @@ This also includes downstream injection, intentional disclosure to the
 configured destination, ignored backpressure, and slow or non-draining
 destinations.
 
+Prototype pollution is also outside this threat model. Scenarios that require a
+polluted `Object.prototype`, or any other modified built-in, assume that the
+application's process is already compromised. This includes using `thread-stream`
+as a gadget, for example through inherited options such as `workerOpts`. Report
+the vulnerability that allows the pollution to the maintainers of the affected
+code. This is consistent with the Node.js threat model, which does not consider
+prototype pollution attacks (CWE-1321) to be vulnerabilities in Node.js.
+
 Report vulnerabilities in Node.js according to the
 [Node.js security policy](https://github.com/nodejs/node/blob/main/SECURITY.md),
 and vulnerabilities in configured worker modules or destinations to their
