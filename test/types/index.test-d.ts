@@ -5,6 +5,7 @@ import ThreadStream from "../../index";
 const stream = new ThreadStream({ filename: "./worker.js" });
 
 expectType<boolean>(stream.write("hello"));
+expectType<boolean>(stream.write(Buffer.from("hello")));
 expectType<void>(stream.end());
 expectType<void>(stream.flush());
 expectType<void>(stream.flushSync());

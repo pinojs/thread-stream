@@ -50,7 +50,7 @@ declare class ThreadStream extends EventEmitter {
    * @param {string} data data to write.
    * @returns {boolean} false if the stream wishes for the calling code to wait for the 'drain' event to be emitted before continuing to write additional data or if it fails to write; otherwise true.
    */
-  write(data: string): boolean
+  write(data: string | Buffer): boolean
   /**
    * Signal that no more data will be written.
    * 
